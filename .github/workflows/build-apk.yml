@@ -1,3 +1,4 @@
+
 name: Build Snowstorm APK
 
 on:
@@ -20,14 +21,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses || true
-
-      - name: Install Android SDK
-        run: |
-          sdkmanager "platforms;android-33" \
-            "build-tools;33.0.2" \
-            "build-tools;35.0.0-rc4"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          packages: |
+            platforms;android-33
+            build-tools;33.0.2
 
       - name: Extract source
         run: unzip -q Snowstorm-cloud-build.zip -d source
